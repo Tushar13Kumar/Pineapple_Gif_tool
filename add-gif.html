@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Giffy</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/taffydb/taffy-min.js"></script>
+    <script src="js/global-taffy-sync.js" defer></script>
+  </head>
+  <body>
+    <header class="container">
+      <nav>
+        <nav>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="category.html">Category</a></li>
+            <li><a href="rating.html">Ratings</a></li>
+            <li><a href="likes.html">Likes</a></li>
+            <li><a href="add-gif.html">Add Gifs</a></li>
+          </ul>
+        </nav>
+      </nav>
+      <hgroup>
+        <h1>Add a New GIF</h1>
+      </hgroup>
+    </header>
+    <main class="container">
+      <section>
+        <input id="gifTitle" type="text" placeholder="Title" />
+        <input id="gifdescription" type="text" placeholder="Description" />
+        <select id="categorySelect">
+          <option>Reaction</option>
+          <option>Cute</option>
+          <option>Meme</option>
+          <option>other</option>
+        </select>
+        <input id="gifUrl" type="text" placeholder="Gif URL" />
+        <fieldset>
+          <legend>Select Rating</legend>
+          <input id="one" name="rating" value="1" type="radio" checked />
+          <label for="one">1</label>
+          <input id="two" name="rating" value="2" type="radio" />
+          <label for="two">2</label>
+          <input id="three" name="rating" value="3" type="radio" />
+          <label for="three">3</label>
+          <input id="four" name="rating" value="4" type="radio" />
+          <label for="four">4</label>
+          <input id="five" name="rating" value="5" type="radio" />
+          <label for="five">5</label>
+        </fieldset>
+        <button id="gifBtn">Add GIF</button>
+        <p id="showGifmesage"></p>
+      </section>
+    </main>
+    <footer class="container neog-footer">
+      <small>
+        go from zero to hero at full stack development with
+        <a href="https://neog.camp">neog.camp</a>
+      </small>
+    </footer>
+    <script>
+      const gifBtn = document.getElementById("gifBtn");
+
+      function getNextGifId() {
+        const newId = vibeBoardDB().get().length + 1;
+        return newId;
+      }
+
+      function handleAddGifBtnClick() {
+        const titleElement = document.getElementById("gifTitle");
+        const gifdescriptionElement = document.getElementById("gifdescription");
+        const categorySelectElement = document.getElementById("categorySelect");
+        const ratingElement = document.querySelector(
+          'input[name="rating"]:checked'
+        );
+        const gifUrlElement = document.getElementById("gifUrl");
+        const showGifmesageElement = document.getElementById("showGifmesage");
+
+        const title = titleElement.value;
+        const description = gifdescriptionElement.value;
+        const category = categorySelectElement.value;
+        const rating = ratingElement.value;
+        const gifUrl = gifUrlElement.value;
+
+        if (!title || !description || !category || !rating || !gifUrl) {
+          showGifmesageElement.innerText = "Plese Enter All the values";
+          return;
+        }
+
+        const newGifs = {
+          gif_id: getNextGifId(),
+          title,
+          description,
+          category,
+          gif_url: gifUrl,
+          rating,
+          likes: 0,
+          created_at: new Date(),
+        };
+        vibeBoardDB.insert(newGifs);
+        showGifmesageElement.innerText = "GIFs added Succesfully";
+
+        //clear all the dat
+        titleElement.value = "";
+        gifdescriptionElement.value = "";
+        categorySelectElement.value = "";
+        ratingElement.value = "";
+        gifUrlElement.value = "";
+      }
+
+      gifBtn.addEventListener("click", handleAddGifBtnClick);
+    </script>
+  </body>
+</html>
